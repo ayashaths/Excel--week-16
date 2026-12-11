@@ -10,7 +10,7 @@
 /* VOICE: cheerful classroom activity, tidy like real Office
    IDEA: the Excel for Mac window from the teacher's screenshot
    PICTURE: the working worksheet is the hero; task card beside it
-   COLOUR & TYPE: Excel green leads; yellow, coral, sky accents; Baloo 2 + Nunito outside, Calibri inside Excel
+   COLOR & TYPE: Excel green leads; yellow, coral, sky accents; Baloo 2 + Nunito outside, Calibri inside Excel
    LAYOUT: name screen → Excel → submit; task panel stacks above Excel on tablets */
 :root{--g:#217346;--gd:#185c37;--gl:#e7f4ec;--y:#ffc93c;--o:#ff7a2f;--b:#3a86ff;--ink:#1c2a23;--mut:#56685f;--bg:#f2f8f4;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -468,8 +468,8 @@ button{cursor:pointer}
             <span class="sep"></span>
             <button class="rb inert" title="Borders"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#555" stroke-dasharray="1.6 1.6"/><path d="M10 3v14M3 10h14" stroke="#555" stroke-dasharray="1.6 1.6"/></svg></button><span class="dv inert">⌄</span>
             <span class="sep"></span>
-            <button class="rb" id="bFill" title="Fill Colour"><span class="cbw"><svg viewBox="0 0 20 20" style="width:18px;height:16px"><path d="M4 9l6-6 6 6-6 6z" fill="#fff" stroke="#333"/><path d="M16 11c1.2 1.8 1.2 3 0 3.6" stroke="#333" fill="none"/></svg><i id="fillBar"></i></span></button><button class="rb dd" id="bFillDD" title="Fill Colour – choose a colour">⌄</button>
-            <button class="rb f" id="bColor" title="Font Colour"><span class="cbw"><span style="font-family:Arial,sans-serif;font-size:18px">A</span><i id="cbar"></i></span></button><button class="rb dd" id="bColorDD" title="Font Colour – choose a colour">⌄</button>
+            <button class="rb" id="bFill" title="Fill color"><span class="cbw"><svg viewBox="0 0 20 20" style="width:18px;height:16px"><path d="M4 9l6-6 6 6-6 6z" fill="#fff" stroke="#333"/><path d="M16 11c1.2 1.8 1.2 3 0 3.6" stroke="#333" fill="none"/></svg><i id="fillBar"></i></span></button><button class="rb dd" id="bFillDD" title="Fill color – choose a color">⌄</button>
+            <button class="rb f" id="bColor" title="Font color"><span class="cbw"><span style="font-family:Arial,sans-serif;font-size:18px">A</span><i id="cbar"></i></span></button><button class="rb dd" id="bColorDD" title="Font color – choose a color">⌄</button>
           </div>
         </div></div>
         <div class="grp aln"><div class="col g3">
@@ -545,7 +545,7 @@ button{cursor:pointer}
   <button class="auto" id="palAuto"><span id="palAutoSw" style="width:22px;height:16px;background:#000;display:inline-block;border:1px solid #999"></span> <span id="palAutoTx">Automatic (Black)</span></button>
   <div class="lab" id="palTitle">Standard Colours</div>
   <div class="sw" id="sw"></div>
-  <div class="nmh" id="palName">Point to a colour to see its name</div>
+  <div class="nmh" id="palName">Point to a color to see its name</div>
 </div>
 
 <!-- ===== Done ===== -->
@@ -673,7 +673,7 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzEMA0wOkb1gHEwm7FS3I
 const $ = id => document.getElementById(id);
 const KEY = 'excelPracticalActivity_v1';
 
-const EXP = [['No.','Fruit','Colour','Quantity'],['1','Apple','Red','5'],['2','Banana','Yellow','8'],['3','Orange','Orange','4'],['4','Grapes','Green','6'],['5','Mango','Yellow','3']];
+const EXP = [['No.','Fruit','color','Quantity'],['1','Apple','Red','5'],['2','Banana','Yellow','8'],['3','Orange','Orange','4'],['4','Grapes','Green','6'],['5','Mango','Yellow','3']];
 const COLORS = [['Dark Red','#C00000'],['Red','#FF0000'],['Orange','#FFC000'],['Yellow','#FFFF00'],['Light Green','#92D050'],['Green','#00B050'],['Light Blue','#00B0F0'],['Blue','#0070C0'],['Dark Blue','#002060'],['Purple','#7030A0']];
 const BLUES = ['#0070C0','#00B0F0','#002060'];
 const FONTS = [['Aptos Narrow','Aptos Narrow (Body)'],['Calibri','Calibri'],['Arial','Arial'],['Times New Roman','Times New Roman'],['Verdana','Verdana'],['Georgia','Georgia'],['Comic Sans MS','Comic Sans MS']];
@@ -686,7 +686,7 @@ const FT = [
   {id:'bold', title:'Bold', how:'Select cells <b>A1 to D1</b> and make them <b>Bold</b>.', marks:2, color:'#217346', ok:()=>has(HEAD,d=>d.b)},
   {id:'italic', title:'Italic', how:'Select cells <b>B2 to B6</b> and make them <b>Italic</b>.', marks:1.5, color:'#3a86ff', ok:()=>has(FRUIT,d=>d.i)},
   {id:'underline', title:'Underline', how:'Select cells <b>A1 to D1</b> and <b>Underline</b> them.', marks:1.5, color:'#8b5cf6', ok:()=>has(HEAD,d=>d.u)},
-  {id:'colour', title:'Font Colour: Blue', how:'Select cells <b>B2 to B6</b> and change the font colour to <b>Blue</b>.', marks:1.5, color:'#ff5d8f', ok:()=>has(FRUIT,d=>BLUES.includes(String(d.col||'').toUpperCase()))},
+  {id:'color', title:'Font color: Blue', how:'Select cells <b>B2 to B6</b> and change the font color to <b>Blue</b>.', marks:1.5, color:'#ff5d8f', ok:()=>has(FRUIT,d=>BLUES.includes(String(d.col||'').toUpperCase()))},
   {id:'size', title:'Font Size: 16', how:'Select cells <b>A1 to D1</b> and change the font size to <b>16</b>.', marks:1.5, color:'#ff7a2f', ok:()=>has(HEAD,d=>+d.sz===16)},
   {id:'align', title:'Alignment: Center', how:'Select cells <b>A1 to D6</b> and change the alignment to <b>Center</b>.', marks:2, color:'#0ea5a4', ok:()=>has(TBL,d=>d.al==='center')}
 ];
@@ -1021,13 +1021,13 @@ $('qRedo').addEventListener('click',redo);
 $('qSave').addEventListener('click',()=>{ flush(); save(); toast('Your work is saved automatically ✓'); });
 $('addSheet').addEventListener('click',()=>toast('Only Sheet1 is needed for this activity.'));
 
-/* colour palette (font + fill) */
+/* color palette (font + fill) */
 const pal=$('pal'); let palMode='font';
 $('sw').innerHTML=COLORS.map(([n,h])=>`<button data-col="${h}" data-name="${n}" title="${n}" aria-label="${n}" style="background:${h}"></button>`).join('');
 function openPal(mode, btn){
   if (!pal.hidden && palMode===mode){ pal.hidden=true; return; }
   palMode=mode;
-  $('palTitle').textContent = mode==='font'?'Font Colour – Standard Colours':'Fill Colour – Standard Colours';
+  $('palTitle').textContent = mode==='font'?'Font color – Standard Colours':'Fill color – Standard Colours';
   $('palAutoTx').textContent = mode==='font'?'Automatic (Black)':'No Fill';
   $('palAutoSw').style.background = mode==='font'?'#000':'#fff';
   const r=btn.getBoundingClientRect();
@@ -1037,14 +1037,14 @@ $('bColor').addEventListener('click',()=>setFmt('col', S.lastColor));
 $('bFill').addEventListener('click',()=>setFmt('bg', S.lastFill));
 $('bColorDD').addEventListener('click',e=>{ e.stopPropagation(); openPal('font', e.currentTarget); });
 $('bFillDD').addEventListener('click',e=>{ e.stopPropagation(); openPal('fill', e.currentTarget); });
-pal.addEventListener('mouseover',e=>{ const b=e.target.closest('[data-name]'); $('palName').textContent=b?b.dataset.name:'Point to a colour to see its name'; });
+pal.addEventListener('mouseover',e=>{ const b=e.target.closest('[data-name]'); $('palName').textContent=b?b.dataset.name:'Point to a color to see its name'; });
 pal.addEventListener('click',e=>{
   const b=e.target.closest('[data-col],#palAuto'); if(!b) return;
   const col=b.dataset.col||'';
   pal.hidden=true;
   if (palMode==='font'){ if (col) S.lastColor=col; setFmt('col', col); }
   else { if (col) S.lastFill=col; setFmt('bg', col); }
-  if (b.dataset.name) toast((palMode==='font'?'Font colour: ':'Fill colour: ')+b.dataset.name);
+  if (b.dataset.name) toast((palMode==='font'?'Font color: ':'Fill color: ')+b.dataset.name);
 });
 document.addEventListener('pointerdown',e=>{ if (!pal.hidden && !pal.contains(e.target) && !e.target.closest('#bColorDD,#bFillDD')) pal.hidden=true; });
 
