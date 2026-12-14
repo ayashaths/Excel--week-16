@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Dashboard – Excel Practical Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#217346;--gd:#185c37;--gl:#e7f4ec;--y:#ffc93c;--o:#ff7a2f;--ink:#1c2a23;--mut:#56685f;--bg:#f2f8f4;--red:#d62839}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+button,input{font:inherit}
+button{cursor:pointer}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
+.btn.alt{background:#fff;color:var(--gd);border:2px solid #bcd2c5;box-shadow:0 4px 0 #bcd2c5}
+:focus-visible{outline:3px solid #3a86ff;outline-offset:2px}
+.top{background:#fff;border-bottom:3px solid var(--g);padding:12px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top h1{font-size:24px;color:var(--gd);flex:1;min-width:220px}
+.top small{display:block;font-family:Nunito;font-weight:700;font-size:14px;color:var(--mut)}
+.wrap{max-width:1300px;margin:0 auto;padding:18px max(3vw,14px) 40px}
+.login{max-width:420px;margin:10vh auto;background:#fff;border-radius:22px;padding:30px;box-shadow:0 12px 30px rgba(33,115,70,.15)}
+.login h2{font-size:30px;color:var(--gd)}
+.inp{width:100%;font-size:18px;padding:12px 14px;border:3px solid #cfe0d6;border-radius:12px;margin:14px 0 6px}
+.inp:focus{border-color:var(--g);outline:none}
+.err{color:var(--red);font-weight:700;min-height:22px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(33,115,70,.1)}
+.card b{display:block;font-family:"Baloo 2";font-size:32px;color:var(--gd);line-height:1.1;font-variant-numeric:tabular-nums}
+.card span{color:var(--mut);font-weight:700;font-size:14px}
+.bars{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(33,115,70,.1);margin-bottom:16px}
+.bars h2{font-size:20px;color:var(--gd);margin-bottom:8px}
+.bar{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-weight:700;font-size:14.5px}
+.bar .tr{height:14px;background:#e3ece6;border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--g);border-radius:99px}
+.bar .pc{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:200px;padding:10px 14px;border:2px solid #cfe0d6;border-radius:12px;font-size:16px}
+.tools .upd{color:var(--mut);font-size:14px;font-weight:700}
+.tbl{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(33,115,70,.1);overflow:auto}
+table.res{width:100%;border-collapse:collapse;font-size:15px}
+.res th{background:var(--gl);color:var(--gd);text-align:left;padding:10px;font-weight:800;white-space:nowrap;position:sticky;top:0}
+.res td{padding:9px 10px;border-top:1px solid #edf2ef;white-space:nowrap}
+.res td.num{font-variant-numeric:tabular-nums;text-align:right}
+.res tr:hover td{background:#f7fbf8}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:800;font-size:13.5px}
+.pill.hi{background:#e3f6ea;color:#16703c}.pill.mid{background:#fff4d1;color:#7a5600}.pill.lo{background:#ffe5e5;color:#9b1c1c}
+.ok{color:#16703c;font-weight:800}.no{color:#c0c7c3;font-weight:800}
+#topBtns{display:flex;gap:8px}#topBtns[hidden],main[hidden],.login[hidden]{display:none}
+.empty{padding:30px;text-align:center;color:var(--mut);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(15,40,25,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:20px;max-width:620px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.mbox h2{font-size:28px;color:var(--gd)}
+.mbox .meta{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.xl{border-collapse:collapse;font-family:"Aptos Narrow","Arial Narrow",Calibri,sans-serif;margin:6px 0 14px}
+.xl th{background:#f3f3f3;color:#666;font-weight:400;font-size:12px;border:1px solid #d6d6d6;padding:2px 8px;font-family:Calibri,sans-serif}
+.xl td{border:1px solid #e3e3e3;padding:2px 8px;min-width:100px;height:26px;font-size:16px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fl span{padding:5px 12px;border-radius:99px;font-weight:800;font-size:14px;background:#f1f3f2;color:#7a8a82}
+.fl span.y{background:#e3f6ea;color:#16703c}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<script>
+/* =========================================================
+   TEACHER SETTING — paste the same Apps Script Web app URL
+   that you put in the student page (ends in /exec).
+   ========================================================= */
+const SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+</script>
+
+<header class="top">
+  <h1>Teacher Dashboard<small>Excel Practical Activity – My Favourite Fruits</small></h1>
+  <div id="topBtns" hidden>
+    <button class="btn alt" id="refresh">⟳ Refresh</button>
+    <button class="btn alt" id="csv">⬇ Download CSV</button>
+    <button class="btn alt" id="logout">Lock</button>
+  </div>
+</header>
+
+<section class="login" id="login">
+  <h2>Teacher login</h2>
+  <p style="color:var(--mut);margin:6px 0 0">Type the teacher key you set in the Apps Script (TEACHER_KEY).</p>
+  <form id="lf"><input class="inp" id="key" type="password" placeholder="Teacher key" autocomplete="off">
+  <div class="err" id="lerr"></div><button class="btn" style="width:100%;font-size:18px;padding:13px">Open dashboard</button></form>
+</section>
+
+<main class="wrap" id="main" hidden>
+  <div class="cards">
+    <div class="card"><b id="cN">0</b><span>Students submitted</span></div>
+    <div class="card"><b id="cAvg">–</b><span>Average score /20</span></div>
+    <div class="card"><b id="cFull">0</b><span>Full marks (20/20)</span></div>
+    <div class="card"><b id="cTbl">0</b><span>Typed the table fully correct</span></div>
+  </div>
+  <div class="bars"><h2>Which formatting did students complete?</h2><div id="bars"></div></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search student name…"><span class="upd" id="upd"></span></div>
+  <div class="tbl"><table class="res"><thead><tr><th>Student</th><th>Submitted</th><th style="text-align:right">Total</th><th style="text-align:right">Table</th><th>Rows</th><th>B</th><th>I</th><th>U</th><th>Blue</th><th>16</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FM=[['Bold','Bold'],['Italic','Italic'],['Underline','Underline'],['Font Color','Font Color: Blue'],['Font Size','Font Size: 16']];
+let KEYV='', DATA=[], timer=null;
+try{ KEYV=sessionStorage.getItem('xlDashKey')||''; }catch(e){}
+
+function fmtDate(iso){ const d=new Date(iso); return isNaN(d)?esc(iso):d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+const yes=v=>String(v).toLowerCase()==='yes'||v===true;
+
+async function load(showErr){
+  if (!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){ $('lerr').textContent='Paste your Web app URL into SCRIPT_URL at the top of this file first.'; return false; }
+  $('upd').textContent='Loading…';
+  try{
+    const r=await fetch(SCRIPT_URL+'?key='+encodeURIComponent(KEYV)+'&t='+Date.now());
+    const j=await r.json();
+    if(!j.ok) throw new Error(j.error||'Could not read the sheet');
+    DATA=(j.rows||[]).filter(x=>x['Student Name']!=='' ).reverse();
+    render(); $('upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    return true;
+  }catch(e){
+    $('upd').textContent='Could not load: '+e.message;
+    if (showErr) $('lerr').textContent=e.message==='Wrong teacher key'?'That teacher key is not right.':'Could not reach the sheet: '+e.message;
+    return false;
+  }
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=DATA.filter(x=>String(x['Student Name']).toLowerCase().includes(q));
+  const n=DATA.length, tot=DATA.map(x=>+x['Total /20']||0);
+  $('cN').textContent=n;
+  $('cAvg').textContent=n?(tot.reduce((a,b)=>a+b,0)/n).toFixed(1):'–';
+  $('cFull').textContent=tot.filter(t=>t>=20).length;
+  $('cTbl').textContent=DATA.filter(x=>String(x['Rows Correct'])==='3/3').length;
+  $('bars').innerHTML=FM.map(([k,l])=>{ const c=DATA.filter(x=>yes(x[k])).length, p=n?Math.round(c/n*100):0; return `<div class="bar"><span>${l}</span><span class="tr"><i style="width:${p}%"></i></span><span class="pc">${c}/${n}</span></div>`; }).join('');
+  $('rows').innerHTML=list.length?list.map(x=>{ const t=+x['Total /20']||0, cls=t>=16?'hi':t>=10?'mid':'lo', i=DATA.indexOf(x);
+    return `<tr><td><b>${esc(x['Student Name'])}</b></td><td>${fmtDate(x['Submitted At'])}</td><td class="num"><span class="pill ${cls}">${t}/20</span></td><td class="num">${esc(x['Table /10'])}/10</td><td>${esc(x['Rows Correct'])}</td>${FM.map(([k])=>`<td class="${yes(x[k])?'ok':'no'}">${yes(x[k])?'✓':'✗'}</td>`).join('')}<td><button class="btn alt" style="padding:5px 12px;font-size:14px" data-i="${i}">View work</button></td></tr>`; }).join('')
+    :`<tr><td colspan="11" class="empty">${n?'No student matches that name.':'No results yet. They appear here when students press FINISH AND SUBMIT.'}</td></tr>`;
+}
+function view(i){
+  const x=DATA[i]; let cells={}; try{ cells=JSON.parse(String(x['Cells JSON']).replace(/^'/,''))||{}; }catch(e){}
+  let h='<tr><th></th><th>A</th><th>B</th><th>C</th></tr>';
+  for(let r=0;r<3;r++){ h+=`<tr><th>${r+1}</th>`; for(let c=0;c<3;c++){ const d=cells[r+','+c]||{}, v=String(d.v??'');
+    const st=[d.b?'font-weight:700':'',d.i?'font-style:italic':'',d.u?'text-decoration:underline':'',/^#[0-9a-f]{6}$/i.test(d.col||'')?'color:'+d.col:'',/^#[0-9a-f]{6}$/i.test(d.bg||'')?'background:'+d.bg:'',d.sz?'font-size:'+Math.min(48,+d.sz||12)*1.333+'px':'',['left','center','right'].includes(d.al)?'text-align:'+d.al:(/^-?\d+(\.\d+)?$/.test(v)?'text-align:right':'')].filter(Boolean).join(';');
+    h+=`<td style="${st}">${esc(v)}</td>`; } h+='</tr>'; }
+  $('mbox').innerHTML=`<h2>${esc(x['Student Name'])}</h2><p class="meta">Submitted ${fmtDate(x['Submitted At'])} · Started ${esc(x['Started On'])}</p>
+    <p style="margin:0;font-weight:800">Score: ${esc(x['Total /20'])}/20 &nbsp;·&nbsp; Table ${esc(x['Table /10'])}/10 &nbsp;·&nbsp; Formatting ${esc(x['Formatting /10'])}/10</p>
+    <table class="xl">${h}</table>
+    <div class="fl">${FM.map(([k,l])=>`<span class="${yes(x[k])?'y':''}">${yes(x[k])?'✓':'✗'} ${l}</span>`).join('')}</div>
+    <div style="text-align:right"><button class="btn" id="mClose">Close</button></div>`;
+  $('modal').hidden=false; $('mClose').onclick=()=>$('modal').hidden=true;
+}
+function csv(){
+  const cols=['Student Name','Submitted At','Total /20','Table /10','Formatting /10','Rows Correct','Bold','Italic','Underline','Font Color','Font Size','Row 1','Row 2','Row 3'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const txt=[cols.map(q).join(',')].concat(DATA.map(x=>cols.map(c=>q(x[c])).join(','))).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+txt],{type:'text/csv'})); a.download='Excel Activity Results.csv'; a.click();
+}
+async function open_(showErr){
+  if(!(await load(showErr))) return;
+  try{ sessionStorage.setItem('xlDashKey',KEYV); }catch(e){}
+  $('login').hidden=true; $('main').hidden=false; $('topBtns').hidden=false;
+  clearInterval(timer); timer=setInterval(()=>load(false),30000);
+}
+$('lf').addEventListener('submit',e=>{ e.preventDefault(); $('lerr').textContent=''; KEYV=$('key').value.trim(); if(!KEYV){ $('lerr').textContent='Type the teacher key.'; return; } open_(true); });
+$('refresh').onclick=()=>load(false);
+$('csv').onclick=csv;
+$('logout').onclick=()=>{ try{sessionStorage.removeItem('xlDashKey');}catch(e){} location.reload(); };
+$('q').addEventListener('input',render);
+$('rows').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b) view(+b.dataset.i); });
+$('modal').addEventListener('click',e=>{ if(e.target.id==='modal') $('modal').hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('modal').hidden=true; });
+if (KEYV) open_(false);
+}
+</script>
+</body>
+</html>
